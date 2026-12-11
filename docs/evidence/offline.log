@@ -9,3 +9,4 @@ AC2 phone=13900000002 dup=private badge=他人私海
 AC2 phone=13900000003 dup=member badge=已签约会员
 AC3 phone=13900000009 dup=error chip=未完成查重
 DELIVER save=error banner=保存失败：线索服务返回 500（mock），本次填写内容已保留，可重试 retry=true
+EXIT=0

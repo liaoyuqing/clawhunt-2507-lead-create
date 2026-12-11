@@ -3,31 +3,19 @@
 > sl-lead-new-prototype@1.0.0 e2e
 > playwright test
 
-node.exe : [WebServer] (node:23264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-At line:1 char:1
-+ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npm-cli.js ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:43480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 
 Running 10 tests using 1 worker
 
-(node:33128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-  ok  1 tests\e2e\prototype.spec.ts:75:3 › SL-LEAD-NEW 可点击原型 › AC1 13 个字段齐全，转介绍人为条件字段 (4.6s)
-  ok  2 tests\e2e\prototype.spec.ts:107:3 › SL-LEAD-NEW 可点击原型 › AC2-公海 命中后显示疑似重复卡片并提供直接领取 (3.4s)
-  ok  3 tests\e2e\prototype.spec.ts:131:3 › SL-LEAD-NEW 可点击原型 › AC2-私海 命中后提示已有负责人并可申请协同 (3.0s)
-  ok  4 tests\e2e\prototype.spec.ts:153:3 › SL-LEAD-NEW 可点击原型 › AC2-会员 命中后提示转到会员 360 (2.9s)
+  ok  1 tests\e2e\prototype.spec.ts:75:3 › SL-LEAD-NEW 可点击原型 › AC1 13 个字段齐全，转介绍人为条件字段 (4.7s)
+  ok  2 tests\e2e\prototype.spec.ts:107:3 › SL-LEAD-NEW 可点击原型 › AC2-公海 命中后显示疑似重复卡片并提供直接领取 (2.8s)
+  ok  3 tests\e2e\prototype.spec.ts:131:3 › SL-LEAD-NEW 可点击原型 › AC2-私海 命中后提示已有负责人并可申请协同 (2.8s)
+  ok  4 tests\e2e\prototype.spec.ts:153:3 › SL-LEAD-NEW 可点击原型 › AC2-会员 命中后提示转到会员 360 (2.8s)
   ok  5 tests\e2e\prototype.spec.ts:171:1 › SL-LEAD-NEW 可点击原型 › AC2 命中后修改字段清除旧提示 (2.4s)
-  ok  6 tests\e2e\prototype.spec.ts:185:3 › SL-LEAD-NEW 可点击原型 › AC3 查重失败仍可保存并标记未完成查重 (6.7s)
-  ok  7 tests\e2e\prototype.spec.ts:208:3 › SL-LEAD-NEW 可点击原型 › AC4 必填项缺失与手机号格式错误显示红框 (7.3s)
-  ok  8 tests\e2e\prototype.spec.ts:237:1 › SL-LEAD-NEW 可点击原型 › AC4 面积非法：非正整数与上限小于下限 (7.4s)
+  ok  6 tests\e2e\prototype.spec.ts:185:3 › SL-LEAD-NEW 可点击原型 › AC3 查重失败仍可保存并标记未完成查重 (6.4s)
+  ok  7 tests\e2e\prototype.spec.ts:208:3 › SL-LEAD-NEW 可点击原型 › AC4 必填项缺失与手机号格式错误显示红框 (7.2s)
+  ok  8 tests\e2e\prototype.spec.ts:237:1 › SL-LEAD-NEW 可点击原型 › AC4 面积非法：非正整数与上限小于下限 (7.1s)
   ok  9 tests\e2e\prototype.spec.ts:268:3 › SL-LEAD-NEW 可点击原型 › 交付物 保存成功跳转线索详情 (6.8s)
-  ok 10 tests\e2e\prototype.spec.ts:288:3 › SL-LEAD-NEW 可点击原型 › 交付物 保存报错可重试 (9.3s)
+  ok 10 tests\e2e\prototype.spec.ts:288:3 › SL-LEAD-NEW 可点击原型 › 交付物 保存报错可重试 (9.2s)
 
-  10 passed (1.1m)
+  10 passed (1.2m)
 EXIT=0

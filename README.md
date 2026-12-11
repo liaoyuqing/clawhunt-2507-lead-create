@@ -6,7 +6,7 @@
 - 唯一页面：`SL-LEAD-NEW`（新建线索），保存后进入同页内的线索详情视图。
 - 演示数据全部为虚构企业、虚构联系人与 `139` 开头的示例号码，不含任何真实企业或个人信息。
 
-## 1. 直接体验（无需安装）
+## 1. 直接体验（单文件离线打开，无需安装依赖）
 
 打开 `prototype/sl-lead-new.html`（单文件，CSS/JS 已内联，约 191 KB）。
 推荐窗口宽度 ≥ 1280px。右侧「原型调试」面板可强制切换查重结果与保存结果，便于逐一复现验收画面。
@@ -31,11 +31,17 @@ npm run e2e          # 端到端测试（自动先构建）+ 截图 + 证据日�
 | `npm run test` | `Test Files 2 passed (2)` / `Tests 20 passed (20)`，`EXIT=0` | `docs/evidence/unit-test.log` |
 | `npm run e2e` | `10 passed (1.1m)`，18 张截图与 `ac-states.log` 落盘，`EXIT=0` | `docs/evidence/e2e.log` |
 
-E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium`）。`webServer` 会**先执行 `npm run build` 再启动 `vite preview`**（`127.0.0.1:4180`），因此干净 clone 解包后无需手动构建，`npm ci` 之后直接 `npm run e2e` 即可。首次 `npm ci` 需要联网一次；构建与 e2e 只访问本机预览服务，单文件原型无需联网即可打开。
+依赖锁定：仓库根 `package.json`（10 个依赖逐项写死版本）+ `package-lock.json`（lockfileVersion 3，75798 字节，151 个包全部带 `resolved` 与 `integrity`，来源为公共 npm 源）双重锁定。干净解包目录实测 `npm ci` 退出码 0（安装 104 个包），`npm ci --dry-run` 退出码 0。
+
+E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium`）。`webServer` 会**先执行 `npm run build` 再启动 `vite preview`**（本机 4180 端口），因此干净 clone 解包后无需手动构建，`npm ci` 之后直接 `npm run e2e` 即可。
+
+**关于网络**：`prototype/sl-lead-new.html` 单文件原型以 `file://` 直接打开即可零依赖、零网络使用；但要重跑脚本重新生成证据（`npm run e2e` / `node scripts/offline-evidence.mjs`）需要先执行一次 `npm ci`，这一步需要联网下载依赖（版本由 `package.json` + `package-lock.json` 双重锁定）。装好之后，构建、单测、E2E 与离线证据脚本都只访问本机预览服务与本地文件。
 
 ## 3. 目录结构
 
 ```
+├─ package.json               依赖清单（10 个依赖逐项写死版本）
+├─ package-lock.json          依赖锁（lockfileVersion 3，供 npm ci 使用）
 ├─ prototype/sl-lead-new.html   单文件原型（构建产物，可直接打开）
 ├─ index.html                   开发入口
 ├─ src/

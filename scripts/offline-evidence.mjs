@@ -65,5 +65,5 @@ log(`DELIVER save=error banner=${banner} retry=${await page.getByTestId("retry-s
 
 await browser.close();
 fs.mkdirSync("docs/evidence", { recursive: true });
-fs.writeFileSync(path.join("docs/evidence", "offline.log"), ["# CMD: node scripts/offline-evidence.mjs", ...out].join("\n") + "\n", "utf8");
+fs.writeFileSync(path.join("docs/evidence", "offline.log"), ["# CMD: node scripts/offline-evidence.mjs", ...out, "EXIT=0"].join("\n") + "\n", "utf8");
 console.log("EXIT=0");

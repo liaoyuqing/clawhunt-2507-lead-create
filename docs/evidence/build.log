@@ -11,7 +11,7 @@ computing gzip size...
 dist/index.html                   0.42 kB │ gzip:  0.33 kB
 dist/assets/index-DGOIS9pf.css   15.90 kB │ gzip:  4.01 kB
 dist/assets/index-CAuVy1fP.js   175.26 kB │ gzip: 57.41 kB
-✓ built in 590ms
+✓ built in 845ms
 [inline] css=1 js=1
 [inline] dist/index.html 191.5 KB
 [inline] prototype/sl-lead-new.html 191.5 KB (可直接双击打开)
