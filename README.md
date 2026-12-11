@@ -20,7 +20,7 @@ npm run build        # 类型检查 + 构建 + 内联单文件
 npm run preview -- --port 4180 --host 127.0.0.1   # 预览构建产物
 npm run typecheck    # 仅类型检查
 npm run test         # 单元测试（vitest）
-npm run e2e          # 端到端测试 + 截图 + 证据日志（playwright）
+npm run e2e          # 端到端测试（自动先构建）+ 截图 + 证据日志（playwright）
 ```
 
 实测输出（完整日志见 `docs/evidence/`）：
@@ -29,9 +29,9 @@ npm run e2e          # 端到端测试 + 截图 + 证据日志（playwright）
 | --- | --- | --- |
 | `npm run build` | `✓ 44 modules transformed`，`[inline] prototype/sl-lead-new.html 191.5 KB`，`EXIT=0` | `docs/evidence/build.log` |
 | `npm run test` | `Test Files 2 passed (2)` / `Tests 20 passed (20)`，`EXIT=0` | `docs/evidence/unit-test.log` |
-| `npm run e2e` | `8 passed (44.8s)`，15 张截图与 `ac-states.log` 落盘，`EXIT=0` | `docs/evidence/e2e.log` |
+| `npm run e2e` | `8 passed`，15 张截图与 `ac-states.log` 落盘，`EXIT=0` | `docs/evidence/e2e.log` |
 
-E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium`）。测试通过 `webServer` 自动拉起 `vite preview`（`127.0.0.1:4180`）。
+E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium`）。`webServer` 会**先执行 `npm run build` 再启动 `vite preview`**（`127.0.0.1:4180`），因此干净 clone 解包后无需手动构建，`npm install` 之后直接 `npm run e2e` 即可。
 
 ## 3. 目录结构
 
