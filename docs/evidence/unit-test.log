@@ -1,0 +1,16 @@
+# CMD: npm run test
+
+> sl-lead-new-prototype@1.0.0 test
+> vitest run
+
+
+ RUN  v2.1.8 .
+
+ ✓ tests/unit/validate.test.ts (10 tests) 8ms
+ ✓ tests/unit/dupcheck.test.ts (10 tests) 10ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  11:30:43
+   Duration  5.87s (transform 160ms, setup 0ms, collect 233ms, tests 18ms, environment 1ms, prepare 294ms)
+EXIT=0

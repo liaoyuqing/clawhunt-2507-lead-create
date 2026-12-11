@@ -1,0 +1,18 @@
+# CMD: npm run build
+
+> sl-lead-new-prototype@1.0.0 build
+> tsc -p tsconfig.json --noEmit && vite build && node scripts/inline-html.mjs
+
+vite v5.4.11 building for production...
+transforming...
+✓ 44 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.33 kB
+dist/assets/index-DGOIS9pf.css   15.90 kB │ gzip:  4.01 kB
+dist/assets/index-CAuVy1fP.js   175.26 kB │ gzip: 57.41 kB
+✓ built in 590ms
+[inline] css=1 js=1
+[inline] dist/index.html 191.5 KB
+[inline] prototype/sl-lead-new.html 191.5 KB (可直接双击打开)
+EXIT=0

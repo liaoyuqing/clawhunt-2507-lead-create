@@ -1,0 +1,34 @@
+# 字段：AC 编号 | 状态项 | 期望 | 实测 | 证据文件
+AC-1 | 默认可见字段数（来源=官网申请） | 12 | 12 | docs/screenshots/01-form-default.png
+AC-1 | 字段计数徽标 | 可见 12 / 规格 13 | 可见 12 / 规格 13 | docs/screenshots/01-form-default.png
+AC-1 | 非转介绍来源时转介绍人字段数量 | 0 | 0 | docs/screenshots/01-form-default.png
+AC-1 | 来源=转介绍时可见字段数 | 13 | 13 | docs/screenshots/02-form-referral.png
+AC-1 | 转介绍人选中值 | 云栖文创（虚构） | 云栖文创（虚构） | docs/screenshots/02-form-referral.png
+AC-2 | 查重请求中状态 | true | true | docs/screenshots/03-dup-checking.png
+AC-2 | 公海命中标签 | 公海 | 公海 | docs/screenshots/04-dup-public.png
+AC-2 | 公海命中当前负责人 | 未分配 | 未分配 | docs/screenshots/04-dup-public.png
+AC-2 | 公海处理方式按钮 | true | true | docs/screenshots/04-dup-public.png
+AC-2 | 直接领取后提示 | 已领取该线索，当前负责人变更为我 | 已领取该线索，当前负责人变更为我 | docs/screenshots/05-dup-claimed.png
+AC-2 | 私海命中标签 | 他人私海 | 他人私海 | docs/screenshots/06-dup-private.png
+AC-2 | 私海命中当前负责人 | 周野 | 周野 | docs/screenshots/06-dup-private.png
+AC-2 | 私海处理提示 | 已有负责人，可申请协同，由负责人确认后共同跟进。 | 已有负责人，可申请协同，由负责人确认后共同跟进。 | docs/screenshots/06-dup-private.png
+AC-2 | 协同申请提交提示 | 协同申请已提交，等待负责人确认 | 协同申请已提交，等待负责人确认 | docs/screenshots/07-dup-collab.png
+AC-2 | 会员命中标签 | 已签约会员 | 已签约会员 | docs/screenshots/08-dup-member.png
+AC-2 | 会员处理方式按钮 | 转到会员 360 | 转到会员 360 | docs/screenshots/08-dup-member.png
+AC-2 | 会员 360 跳转提示 | 已转到会员 360（原型以弹窗代替页面跳转） | 已转到会员 360（原型以弹窗代替页面跳转） | docs/screenshots/09-member-modal.png
+AC-3 | 查重失败时顶部标记 | 未完成查重 | 未完成查重 | docs/screenshots/10-dup-failed.png
+AC-3 | 查重失败提示 | 可继续保存 | 查重未完成 查重服务暂无响应，可继续保存；线索会标记「未完成查重」，稍后可在详情页补查。 | docs/screenshots/10-dup-failed.png
+AC-3 | 查重失败时保存按钮可用 | true | true | docs/screenshots/10-dup-failed.png
+AC-3 | 详情页未完成查重标记 | 未完成查重 | 未完成查重 | docs/screenshots/11-detail-unchecked.png
+AC-3 | 详情页补查提示 | 24 小时内补查 | 该线索未完成查重 保存时查重结果：查重服务失败。线索已标记「未完成查重」，建议 24 小时内补查后再分配。 | docs/screenshots/11-detail-unchecked.png
+AC-4 | 校验汇总条数（面积区间两个输入合并计一项） | 共 8 项需要修正 | 共 8 项需要修正 | docs/screenshots/12-validation-required.png
+AC-4 | 必填缺失时红框字段数 | 8 | 8 | docs/screenshots/12-validation-required.png
+AC-4 | 必填缺失时错误文案条数（线索类型有默认值） | 8 | 8 | docs/screenshots/12-validation-required.png
+AC-4 | 手机号格式错误文案 | 手机号应为 11 位数字，且以 13-19 开头 | 手机号应为 11 位数字，且以 13-19 开头 | docs/screenshots/13-validation-phone.png
+AC-4 | 面积非正整数错误文案 | 意向面积须为正整数（单位 ㎡） | 意向面积须为正整数（单位 ㎡） | docs/screenshots/13-validation-phone.png
+交付物 | 查重通过后详情页标记 | 查重通过 | 查重通过 | docs/screenshots/14-save-success.png
+交付物 | 保存成功线索编号 | ^LEAD-2026-\d{4}$ | LEAD-2026-5276 | docs/screenshots/14-save-success.png
+交付物 | 详情页字段行数（来源=官网申请，无转介绍人） | 12 | 12 | docs/screenshots/14-save-success.png
+交付物 | 保存报错文案 | 保存失败 | 保存失败 保存失败：线索服务返回 500（mock），本次填写内容已保留，可重试 重试保存 | docs/screenshots/15-save-error.png
+交付物 | 保存报错后可重试 | true | true | docs/screenshots/15-save-error.png
+交付物 | 重试后保存成功 | true | true | docs/screenshots/15-save-error.png
