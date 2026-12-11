@@ -1,12 +1,12 @@
 {
   "config": {
     "argv": [
-      "<local-path>",
-      "<local-path>",
+      "./",
+      "./",
       "test"
     ],
-    "configFile": "<local-path>",
-    "rootDir": "<local-path>",
+    "configFile": "./",
+    "rootDir": "./",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +22,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "<local-path>",
+        "outputDir": "./",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +30,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "<local-path>",
+        "testDir": "./",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -42,15 +42,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "<local-path>",
+        "outputDir": "./",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "",
-        "testDir": "<local-path>",
-        "snapshotDir": "<local-path>",
+        "testDir": "./",
+        "snapshotDir": "./",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 90000,
@@ -112,7 +112,7 @@
         {
           "title": "SL-LEAD-NEW 可点击原型",
           "file": "prototype.spec.ts",
-          "line": 74,
+          "line": 75,
           "column": 15,
           "specs": [
             {
@@ -126,8 +126,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -140,18 +140,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4717,
+                      "duration": 4515,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:12.559Z",
+                      "startTime": "2026-12-11T11:22:54.073Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -164,7 +164,7 @@
               ],
               "id": "19b1a4b9c75f61794625-fe86900062bc180cf035",
               "file": "prototype.spec.ts",
-              "line": 75,
+              "line": 76,
               "column": 3
             },
             {
@@ -178,8 +178,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -192,18 +192,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2956,
+                      "duration": 2740,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:17.840Z",
+                      "startTime": "2026-12-11T11:22:59.083Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -216,7 +216,7 @@
               ],
               "id": "19b1a4b9c75f61794625-68216a6f809ecc4fd3ec",
               "file": "prototype.spec.ts",
-              "line": 107,
+              "line": 108,
               "column": 3
             },
             {
@@ -230,8 +230,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -244,18 +244,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2899,
+                      "duration": 2623,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:20.813Z",
+                      "startTime": "2026-12-11T11:23:01.839Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -268,7 +268,7 @@
               ],
               "id": "19b1a4b9c75f61794625-c6ac60cf1ec9b1893364",
               "file": "prototype.spec.ts",
-              "line": 131,
+              "line": 132,
               "column": 3
             },
             {
@@ -282,8 +282,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -296,18 +296,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2752,
+                      "duration": 2600,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:23.730Z",
+                      "startTime": "2026-12-11T11:23:04.478Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -320,7 +320,7 @@
               ],
               "id": "19b1a4b9c75f61794625-ba2f3987ac51dcf58d72",
               "file": "prototype.spec.ts",
-              "line": 153,
+              "line": 154,
               "column": 3
             },
             {
@@ -334,8 +334,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -348,18 +348,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2293,
+                      "duration": 2512,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:26.498Z",
+                      "startTime": "2026-12-11T11:23:07.106Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -372,7 +372,7 @@
               ],
               "id": "19b1a4b9c75f61794625-1cc229f863e1a15f5033",
               "file": "prototype.spec.ts",
-              "line": 171,
+              "line": 172,
               "column": 1
             },
             {
@@ -386,8 +386,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -400,18 +400,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6413,
+                      "duration": 6502,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:28.806Z",
+                      "startTime": "2026-12-11T11:23:09.636Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -424,7 +424,7 @@
               ],
               "id": "19b1a4b9c75f61794625-70252299410167d5617d",
               "file": "prototype.spec.ts",
-              "line": 185,
+              "line": 186,
               "column": 3
             },
             {
@@ -438,8 +438,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -452,18 +452,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7087,
+                      "duration": 6974,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:35.233Z",
+                      "startTime": "2026-12-11T11:23:16.167Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -476,7 +476,7 @@
               ],
               "id": "19b1a4b9c75f61794625-5be2fdf78352c0ff8eff",
               "file": "prototype.spec.ts",
-              "line": 208,
+              "line": 209,
               "column": 3
             },
             {
@@ -490,8 +490,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -504,18 +504,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7235,
+                      "duration": 7011,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:42.334Z",
+                      "startTime": "2026-12-11T11:23:23.155Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -528,7 +528,7 @@
               ],
               "id": "19b1a4b9c75f61794625-c2fa6efa27c955e7ff52",
               "file": "prototype.spec.ts",
-              "line": 237,
+              "line": 238,
               "column": 1
             },
             {
@@ -542,8 +542,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -556,18 +556,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6325,
+                      "duration": 6556,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:49.586Z",
+                      "startTime": "2026-12-11T11:23:30.180Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -580,7 +580,59 @@
               ],
               "id": "19b1a4b9c75f61794625-2b5d2ac59ac2fb92247d",
               "file": "prototype.spec.ts",
-              "line": 268,
+              "line": 269,
+              "column": 3
+            },
+            {
+              "title": "离线断网：单文件 file:// 仍渲染 13 字段且无外部请求",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "./",
+                        "line": 75,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1077,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T11:23:36.751Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "./",
+                            "line": 75,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "19b1a4b9c75f61794625-f8b3c358c75fd9fcade0",
+              "file": "prototype.spec.ts",
+              "line": 290,
               "column": 3
             },
             {
@@ -594,8 +646,8 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "<local-path>",
-                        "line": 74,
+                        "file": "./",
+                        "line": 75,
                         "column": 15
                       }
                     }
@@ -608,18 +660,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8674,
+                      "duration": 8764,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T10:10:55.932Z",
+                      "startTime": "2026-12-11T11:23:37.846Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "<local-path>",
-                            "line": 74,
+                            "file": "./",
+                            "line": 75,
                             "column": 15
                           }
                         }
@@ -632,7 +684,7 @@
               ],
               "id": "19b1a4b9c75f61794625-b5805ae7dc1805cd0e1d",
               "file": "prototype.spec.ts",
-              "line": 288,
+              "line": 308,
               "column": 3
             }
           ]
@@ -642,9 +694,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T10:10:03.910Z",
-    "duration": 63573.289,
-    "expected": 10,
+    "startTime": "2026-12-11T11:22:45.410Z",
+    "duration": 63437.004,
+    "expected": 11,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

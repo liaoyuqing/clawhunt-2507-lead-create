@@ -4,3 +4,13 @@ test-results/
 playwright-report/
 *.local
 .DS_Store
+
+# 本机输入法/系统遗留文件（不属于交付物）
+*user.config
+*.local.stat
+inputstat.dat
+imekernel.log
+sgim_punc.bin
+share.config
+image.*.db
+%SystemDrive%/

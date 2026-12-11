@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "offline-deps": "node scripts/offline-deps.mjs",
+    "offline-evidence": "node scripts/offline-evidence.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

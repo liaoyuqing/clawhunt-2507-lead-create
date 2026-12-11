@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const SHOT_DIR = "docs/screenshots";
 const EVID_DIR = "docs/evidence";
@@ -285,6 +286,25 @@ test("AC4 面积非法：非正整数与上限小于下限", async ({ page }) =>
     await expect(page.getByTestId("lead-form")).toBeVisible();
   });
 
+
+  test("离线断网：单文件 file:// 仍渲染 13 字段且无外部请求", async ({ browser }) => {
+    const ctx = await browser.newContext({ offline: true, viewport: { width: 1440, height: 1400 }, deviceScaleFactor: 1.5 });
+    const off = await ctx.newPage();
+    const reqs: string[] = [];
+    off.on("request", (r) => reqs.push(r.url()));
+    const fileUrl = pathToFileURL(path.resolve("prototype/sl-lead-new.html")).href;
+    await off.goto(fileUrl);
+    await off.getByTestId("lead-form").waitFor({ timeout: 15000 });
+    const n1 = await off.locator("[data-field]").count();
+    record("OFFLINE", "断网单文件渲染字段数（来源=官网申请）", "12", String(n1), "docs/evidence/offline-deps.log");
+    await off.selectOption("[data-testid=input-channel]", "referral");
+    await off.getByTestId("field-referrer").waitFor({ timeout: 15000 });
+    const n2 = await off.locator("[data-field]").count();
+    record("OFFLINE", "断网单文件渲染字段数（来源=转介绍）", "13", String(n2), "docs/evidence/offline-deps.log");
+    const external = reqs.filter((u) => !u.startsWith("file://"));
+    record("OFFLINE", "断网下非 file:// 请求数", "0", String(external.length), "docs/evidence/offline-deps.log");
+    await ctx.close();
+  });
   test("交付物 保存报错可重试", async ({ page }) => {
     await page.goto("/");
     await page.selectOption("[data-testid=debug-save]", "error");

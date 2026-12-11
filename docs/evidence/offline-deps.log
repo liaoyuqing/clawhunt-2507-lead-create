@@ -1,0 +1,30 @@
+# CMD: node scripts/offline-deps.mjs
+SINGLEFILE bytes=196139 lines=58
+SINGLEFILE script_src_external=0
+SINGLEFILE link_href_external=0
+SINGLEFILE inline_style_tags=1 inline_script_tags=2
+SINGLEFILE img_src_external=0 iframe_src_external=0
+SINGLEFILE literal_http_urls=13
+URL kind=react-error-message-text literal_count=1 url=https://reactjs.org/docs/error-decoder.html?invariant=
+URL kind=xlink-xmlns-namespace literal_count=2 url=http://www.w3.org/1999/xlink
+URL kind=XML-xmlns-namespace literal_count=1 url=http://www.w3.org/XML/1998/namespace
+URL kind=SVG-xmlns-namespace literal_count=3 url=http://www.w3.org/2000/svg
+URL kind=MathML-xmlns-namespace literal_count=1 url=http://www.w3.org/1998/Math/MathML
+URL kind=XHTML-xmlns-namespace literal_count=5 url=http://www.w3.org/1999/xhtml
+W3ORG hit=1 line=40 kind=xlink-xmlns-namespace snippet=lace(iu,uu);le[t]=new pe(t,1,!1,e,"http://www.w3.org/1999/xlink",!1,!1)});["xml:
+W3ORG hit=2 line=40 kind=XML-xmlns-namespace snippet=lace(iu,uu);le[t]=new pe(t,1,!1,e,"http://www.w3.org/XML/1998/namespace",!1,!1)}
+W3ORG hit=3 line=40 kind=xlink-xmlns-namespace snippet= pe("xlinkHref",1,!1,"xlink:href","http://www.w3.org/1999/xlink",!0,!1);["src","
+W3ORG hit=4 line=44 kind=SVG-xmlns-namespace snippet=n Qs(e){switch(e){case"svg":return"http://www.w3.org/2000/svg";case"math":return
+W3ORG hit=5 line=44 kind=SVG-xmlns-namespace snippet=w3.org/2000/svg";case"math":return"http://www.w3.org/1998/Math/MathML";default:r
+W3ORG hit=6 line=44 kind=XHTML-xmlns-namespace snippet=g/1998/Math/MathML";default:return"http://www.w3.org/1999/xhtml"}}function yi(e,
+W3ORG hit=7 line=44 kind=XHTML-xmlns-namespace snippet=ction yi(e,t){return e==null||e==="http://www.w3.org/1999/xhtml"?Qs(t):e==="http
+W3ORG hit=8 line=44 kind=XHTML-xmlns-namespace snippet=/www.w3.org/1999/xhtml"?Qs(t):e==="http://www.w3.org/2000/svg"&&t==="foreignObje
+W3ORG hit=9 line=44 kind=XHTML-xmlns-namespace snippet=rg/2000/svg"&&t==="foreignObject"?"http://www.w3.org/1999/xhtml":e}var yr,Ks=fun
+W3ORG hit=10 line=44 kind=SVG-xmlns-namespace snippet=function(e,t){if(e.namespaceURI!=="http://www.w3.org/2000/svg"||"innerHTML"in e)
+W3ORG hit=11 line=47 kind=XHTML-xmlns-namespace snippet=odeType===9?l:l.ownerDocument,e==="http://www.w3.org/1999/xhtml"&&(e=Qs(n)),e===
+W3ORG hit=12 line=47 kind=XHTML-xmlns-namespace snippet=w3.org/1999/xhtml"&&(e=Qs(n)),e==="http://www.w3.org/1999/xhtml"?n==="script"?(e
+W3ORG total=12 (all are XML namespace constants inside React DOM, never fetched)
+OFFLINE context_offline=true url=file://./prototype/sl-lead-new.html
+OFFLINE fields_default=12 fields_referral=13
+OFFLINE requests_total=1 non_file_requests=0 page_errors=0
+EXIT=0

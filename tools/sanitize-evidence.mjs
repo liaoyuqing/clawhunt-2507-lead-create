@@ -5,10 +5,14 @@ const cmds = {
   "build.log": "npm run build",
   "unit-test.log": "npm run test",
   "e2e.log": "npm run e2e",
+  "offline.log": "node scripts/offline-evidence.mjs",
+  "offline-deps.log": "node scripts/offline-deps.mjs",
 };
+// Strip machine-local absolute paths (drive letters, POSIX home) and ANSI colors.
 const strip = (s) =>
-  s.replace(/E:[\\/][^\r\n"']*?[\\/]2507[\\/]app/g, ".")
-   .replace(/E:[\\/][^\r\n"']*?Clawhunt-5[^\r\n"']*/g, ".")
+  s.replace(/file:\\\/\\\/[A-Za-z]:[^\s"'`)]*/g, "file:///./")
+   .replace(/(?<![A-Za-z0-9_])[A-Za-z]:[\\/][^\r\n"'`)]*/g, "./")
+   .replace(/\/home\/[^\r\n"'`)]+/g, "./")
    .replace(/\u001b\[[0-9;]*m/g, "");
 for (const [file, cmd] of Object.entries(cmds)) {
   const p = path.join(dir, file);

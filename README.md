@@ -6,7 +6,7 @@
 - 唯一页面：`SL-LEAD-NEW`（新建线索），保存后进入同页内的线索详情视图。
 - 演示数据全部为虚构企业、虚构联系人与 `139` 开头的示例号码，不含任何真实企业或个人信息。
 
-## 1. 直接体验（单文件离线打开，无需安装依赖）
+## 1. 直接体验（单文件内联全部 JS/CSS，离线打开，无需安装依赖）
 
 打开 `prototype/sl-lead-new.html`（单文件，CSS/JS 已内联，约 191 KB）。
 推荐窗口宽度 ≥ 1280px。右侧「原型调试」面板可强制切换查重结果与保存结果，便于逐一复现验收画面。
@@ -29,7 +29,8 @@ npm run e2e          # 端到端测试（自动先构建）+ 截图 + 证据日�
 | --- | --- | --- |
 | `npm run build` | `✓ 44 modules transformed`，`[inline] prototype/sl-lead-new.html 191.5 KB`，`EXIT=0` | `docs/evidence/build.log` |
 | `npm run test` | `Test Files 2 passed (2)` / `Tests 20 passed (20)`，`EXIT=0` | `docs/evidence/unit-test.log` |
-| `npm run e2e` | `10 passed (1.2m)`，18 张截图与 `ac-states.log` 落盘，`EXIT=0` | `docs/evidence/e2e.log` |
+| `npm run e2e` | `11 passed (1.1m)`，18 张截图与 `ac-states.log`（41 条断言）落盘，`EXIT=0` | `docs/evidence/e2e.log` |
+| `npm run offline-deps` | 单文件外部引用计数 `script_src=0` / `link_href=0` / `w3.org=12`（均为 SVG 等 XML 命名空间常量）；断网渲染 12/13 字段、`non_file_requests=0`、`EXIT=0` | `docs/evidence/offline-deps.log` |
 
 安装实测（干净解包目录，无 `node_modules`）：`npm ci` → `added 104 packages in 4s`、`EXIT=0`；`npm ci --dry-run` → `up to date in 470ms`、`EXIT=0`；换全新空缓存目录重跑 `npm ci` 仍 `EXIT=0`。
 
@@ -37,7 +38,7 @@ npm run e2e          # 端到端测试（自动先构建）+ 截图 + 证据日�
 
 E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium`）。`webServer` 会**先执行 `npm run build` 再启动 `vite preview`**（本机 4180 端口），因此干净 clone 解包后无需手动构建，`npm ci` 之后直接 `npm run e2e` 即可。
 
-**关于网络**：`prototype/sl-lead-new.html` 单文件原型以 `file://` 直接打开即可零依赖、零网络使用；但要重跑脚本重新生成证据（`npm run e2e` / `node scripts/offline-evidence.mjs`）需要先执行一次 `npm ci`，这一步需要联网下载依赖（版本由 `package.json` + `package-lock.json` 双重锁定）。装好之后，构建、单测、E2E 与离线证据脚本都只访问本机预览服务与本地文件。
+**关于网络**：`prototype/sl-lead-new.html` 单文件内联全部 JS 与 CSS，**没有任何 `<script src>` / `<link href>` 外部引用**；文件里 12 处 `w3.org` 只是 React DOM 内联代码里的 SVG / XHTML / MathML / XML 命名空间常量（另有 1 处 `reactjs.org` 是 React 报错提示文本），都不会发起网络请求，因此以 `file://` 直接打开即可离线使用。断网实测见 `docs/evidence/offline-deps.log`（`context offline:true` 下渲染 12/13 字段，非 `file://` 请求数 0）。但要重跑脚本重新生成证据（`npm run e2e` / `npm run offline-evidence` / `npm run offline-deps`）需要先执行一次 `npm ci`，这一步需要联网下载依赖（版本由 `package.json` + `package-lock.json` 双重锁定）。装好之后，构建、单测、E2E 与离线证据脚本都只访问本机预览服务与本地文件。
 
 ## 3. 目录结构
 
@@ -56,9 +57,11 @@ E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium
 │  ├─ data/mock.ts              虚构会员企业、已有线索、示例表单
 │  └─ styles.css                浅色后台风格样式（自写，无 UI 库依赖）
 ├─ scripts/inline-html.mjs      把构建产物内联为单文件 HTML
+├─ scripts/offline-evidence.mjs 断网驱动单文件原型，产出 offline.log
+├─ scripts/offline-deps.mjs      统计单文件外部引用并在断网下渲染，产出 offline-deps.log
 ├─ tests/unit/                  vitest 单元测试（校验规则、查重与保存）
 ├─ tests/e2e/prototype.spec.ts  playwright 用例：逐条 AC + 截图 + ac-states.log
-└─ docs/                        截图、证据日志、交互说明
+└─ docs/                        截图（18 张）、证据日志（build/unit-test/e2e/offline/offline-deps/ac-states）、交互说明
 ```
 
 ## 4. 表单字段（13 项）
