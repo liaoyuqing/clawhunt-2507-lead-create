@@ -1,0 +1,11 @@
+# CMD: node scripts/offline-evidence.mjs
+AC1 fields=12 source=官网申请
+AC1 fields=13 source=转介绍
+AC4 redFields=8 summary=共 8 项需要修正
+AC4 phone=1380000 error=手机号应为 11 位数字，且以 13-19 开头
+AC4 areaMin=-5 areaMax=0 error=意向面积须为正整数（单位 ㎡）
+AC2 phone=13900000001 dup=public badge=公海
+AC2 phone=13900000002 dup=private badge=他人私海
+AC2 phone=13900000003 dup=member badge=已签约会员
+AC3 phone=13900000009 dup=error chip=未完成查重
+DELIVER save=error banner=保存失败：线索服务返回 500（mock），本次填写内容已保留，可重试 retry=true

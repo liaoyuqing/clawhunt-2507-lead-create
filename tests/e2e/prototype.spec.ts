@@ -220,6 +220,37 @@ test.describe.serial("SL-LEAD-NEW 可点击原型", () => {
     await shot(page, "13-validation-phone.png");
   });
 
+test("AC4 面积非法：非正整数与上限小于下限", async ({ page }) => {
+    await page.goto("/");
+    await page.fill("[data-testid=input-companyName]", "示例线索企业（虚构）");
+    await page.fill("[data-testid=input-contactName]", "林岸");
+    await page.fill("[data-testid=input-phone]", "13800138000");
+    await page.selectOption("[data-testid=input-channel]", "website");
+    await page.selectOption("[data-testid=input-spaceType]", "office");
+    await page.fill("[data-testid=input-moveInDate]", "2027-03");
+    await page.selectOption("[data-testid=input-budgetRange]", "30to50");
+    await page.fill("[data-testid=input-areaMin]", "-1");
+    await page.fill("[data-testid=input-areaMax]", "0");
+    await page.getByTestId("save-btn").click();
+    await expect(page.getByTestId("error-areaRange")).toBeVisible();
+    await expect(page.getByTestId("toast")).toBeHidden({ timeout: 8000 });
+    const summary = page.getByTestId("validation-summary");
+    record("AC-4", "仅面积非法时汇总条数（两个输入合并计一项）", "共 1 项需要修正", (await summary.innerText()).split("\n")[0], "docs/screenshots/16-validation-area.png");
+    const redArea = await page.locator('[data-field="areaRange"].is-error input').count();
+    record("AC-4", "面积非法时红框输入框数", "2", String(redArea), "docs/screenshots/16-validation-area.png");
+    const areaMsg = await page.getByTestId("error-areaRange").innerText();
+    record("AC-4", "面积非正整数错误文案", "意向面积须为正整数（单位 ㎡）", areaMsg, "docs/screenshots/16-validation-area.png");
+    await shot(page, "16-validation-area.png");
+
+    await page.fill("[data-testid=input-areaMin]", "200");
+    await page.fill("[data-testid=input-areaMax]", "100");
+    await page.getByTestId("save-btn").click();
+    await expect(page.getByTestId("error-areaRange")).toHaveText("区间上限不能小于下限");
+    await expect(page.getByTestId("toast")).toBeHidden({ timeout: 8000 });
+    record("AC-4", "上限小于下限错误文案", "区间上限不能小于下限", await page.getByTestId("error-areaRange").innerText(), "docs/screenshots/17-validation-area-range.png");
+    await shot(page, "17-validation-area-range.png");
+  });
+
   test("交付物 保存成功跳转线索详情", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("load-sample").click();

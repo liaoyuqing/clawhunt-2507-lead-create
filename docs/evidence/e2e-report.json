@@ -2,11 +2,11 @@
   "config": {
     "argv": [
       "E:\\node-v26\\node.exe",
-      "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\node_modules\\@playwright\\test\\cli.js",
+      ".",
       "test"
     ],
-    "configFile": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\playwright.config.ts",
-    "rootDir": "E:/AI接单/Clawhunt-5/tools/_tmp/2507/clean/tests/e2e",
+    "configFile": ".",
+    "rootDir": "./tests/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +22,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "E:/AI接单/Clawhunt-5/tools/_tmp/2507/clean/test-results",
+        "outputDir": "./test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +30,7 @@
         },
         "id": "",
         "name": "",
-        "testDir": "E:/AI接单/Clawhunt-5/tools/_tmp/2507/clean/tests/e2e",
+        "testDir": "./tests/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -42,15 +42,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\test-results",
+        "outputDir": ".",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "",
-        "testDir": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e",
-        "snapshotDir": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e",
+        "testDir": ".",
+        "snapshotDir": ".",
         "testIgnore": [],
         "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
         "timeout": 90000,
@@ -126,7 +126,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                        "file": ".",
                         "line": 74,
                         "column": 15
                       }
@@ -140,17 +140,17 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4572,
+                      "duration": 4688,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:08:09.326Z",
+                      "startTime": "2026-12-11T06:36:42.086Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                            "file": ".",
                             "line": 74,
                             "column": 15
                           }
@@ -178,7 +178,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                        "file": ".",
                         "line": 74,
                         "column": 15
                       }
@@ -192,17 +192,17 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2832,
+                      "duration": 2951,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:08:14.397Z",
+                      "startTime": "2026-12-11T06:36:47.254Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                            "file": ".",
                             "line": 74,
                             "column": 15
                           }
@@ -230,7 +230,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                        "file": ".",
                         "line": 74,
                         "column": 15
                       }
@@ -244,17 +244,17 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2603,
+                      "duration": 2833,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:08:17.243Z",
+                      "startTime": "2026-12-11T06:36:50.225Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                            "file": ".",
                             "line": 74,
                             "column": 15
                           }
@@ -282,7 +282,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                        "file": ".",
                         "line": 74,
                         "column": 15
                       }
@@ -296,17 +296,17 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2375,
+                      "duration": 2798,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:08:19.858Z",
+                      "startTime": "2026-12-11T06:36:53.072Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                            "file": ".",
                             "line": 74,
                             "column": 15
                           }
@@ -334,7 +334,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                        "file": ".",
                         "line": 74,
                         "column": 15
                       }
@@ -348,17 +348,17 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6254,
+                      "duration": 6394,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:08:22.245Z",
+                      "startTime": "2026-12-11T06:36:55.885Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                            "file": ".",
                             "line": 74,
                             "column": 15
                           }
@@ -386,7 +386,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                        "file": ".",
                         "line": 74,
                         "column": 15
                       }
@@ -400,17 +400,17 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6900,
+                      "duration": 7357,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:08:28.512Z",
+                      "startTime": "2026-12-11T06:37:02.293Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                            "file": ".",
                             "line": 74,
                             "column": 15
                           }
@@ -428,7 +428,7 @@
               "column": 3
             },
             {
-              "title": "交付物 保存成功跳转线索详情",
+              "title": "AC4 面积非法：非正整数与上限小于下限",
               "ok": true,
               "tags": [],
               "tests": [
@@ -438,7 +438,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                        "file": ".",
                         "line": 74,
                         "column": 15
                       }
@@ -452,17 +452,69 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6578,
+                      "duration": 7357,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:08:35.424Z",
+                      "startTime": "2026-12-11T06:37:09.671Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                            "file": ".",
+                            "line": 74,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "19b1a4b9c75f61794625-c2fa6efa27c955e7ff52",
+              "file": "prototype.spec.ts",
+              "line": 223,
+              "column": 1
+            },
+            {
+              "title": "交付物 保存成功跳转线索详情",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": ".",
+                        "line": 74,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6741,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T06:37:17.051Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": ".",
                             "line": 74,
                             "column": 15
                           }
@@ -476,7 +528,7 @@
               ],
               "id": "19b1a4b9c75f61794625-2b5d2ac59ac2fb92247d",
               "file": "prototype.spec.ts",
-              "line": 223,
+              "line": 254,
               "column": 3
             },
             {
@@ -490,7 +542,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                        "file": ".",
                         "line": 74,
                         "column": 15
                       }
@@ -504,17 +556,17 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 9023,
+                      "duration": 9208,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T04:08:42.027Z",
+                      "startTime": "2026-12-11T06:37:23.807Z",
                       "annotations": [
                         {
                           "type": "serial",
                           "location": {
-                            "file": "E:\\AI接单\\Clawhunt-5\\tools\\_tmp\\2507\\clean\\tests\\e2e\\prototype.spec.ts",
+                            "file": ".",
                             "line": 74,
                             "column": 15
                           }
@@ -528,7 +580,7 @@
               ],
               "id": "19b1a4b9c75f61794625-b5805ae7dc1805cd0e1d",
               "file": "prototype.spec.ts",
-              "line": 243,
+              "line": 274,
               "column": 3
             }
           ]
@@ -538,9 +590,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T04:08:01.752Z",
-    "duration": 51847.977,
-    "expected": 8,
+    "startTime": "2026-12-11T06:36:33.531Z",
+    "duration": 62211.020000000004,
+    "expected": 9,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
