@@ -29,7 +29,9 @@ npm run e2e          # 端到端测试（自动先构建）+ 截图 + 证据日�
 | --- | --- | --- |
 | `npm run build` | `✓ 44 modules transformed`，`[inline] prototype/sl-lead-new.html 191.5 KB`，`EXIT=0` | `docs/evidence/build.log` |
 | `npm run test` | `Test Files 2 passed (2)` / `Tests 20 passed (20)`，`EXIT=0` | `docs/evidence/unit-test.log` |
-| `npm run e2e` | `10 passed (1.1m)`，18 张截图与 `ac-states.log` 落盘，`EXIT=0` | `docs/evidence/e2e.log` |
+| `npm run e2e` | `10 passed (1.2m)`，18 张截图与 `ac-states.log` 落盘，`EXIT=0` | `docs/evidence/e2e.log` |
+
+安装实测（干净解包目录，无 `node_modules`）：`npm ci` → `added 104 packages in 4s`、`EXIT=0`；`npm ci --dry-run` → `up to date in 470ms`、`EXIT=0`；换全新空缓存目录重跑 `npm ci` 仍 `EXIT=0`。
 
 依赖锁定：仓库根 `package.json`（10 个依赖逐项写死版本）+ `package-lock.json`（lockfileVersion 3，75798 字节，151 个包全部带 `resolved` 与 `integrity`，来源为公共 npm 源）双重锁定。干净解包目录实测 `npm ci` 退出码 0（安装 104 个包），`npm ci --dry-run` 退出码 0。
 
@@ -135,6 +137,9 @@ E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium
 | 13-validation-phone.png | 手机号 7 位与面积 -5 的格式错误红框 |
 | 14-save-success.png | 查重通过后保存成功，详情页显示编号与「查重通过」 |
 | 15-save-error.png | 保存报错 banner、重试按钮与已保留的表单内容 |
+| 16-validation-area.png | 面积下限 -1、上限 0，两个输入红框 + 「意向面积须为正整数（单位 ㎡）」 |
+| 17-validation-area-range.png | 面积下限 200、上限 100，红框 + 「区间上限不能小于下限」 |
+| 18-dup-cleared.png | 命中公海后改手机号（未失焦），旧卡片消失、顶栏回到「未查重」 |
 
 截图由 `npm run e2e` 真机渲染截取（Chromium，1440×1400 视口，deviceScaleFactor 1.5），未做任何后期修饰。
 
