@@ -16,6 +16,7 @@ AC-2 | 协同申请提交提示 | 协同申请已提交，等待负责人确认 
 AC-2 | 会员命中标签 | 已签约会员 | 已签约会员 | docs/screenshots/08-dup-member.png
 AC-2 | 会员处理方式按钮 | 转到会员 360 | 转到会员 360 | docs/screenshots/08-dup-member.png
 AC-2 | 会员 360 跳转提示 | 已转到会员 360（原型以弹窗代替页面跳转） | 已转到会员 360（原型以弹窗代替页面跳转） | docs/screenshots/09-member-modal.png
+AC-2 | 修改已命中字段后旧提示清除 | 卡片=0 摘要=未查重 | 卡片=0 摘要=未查重 | docs/screenshots/18-dup-cleared.png
 AC-3 | 查重失败时顶部标记 | 未完成查重 | 未完成查重 | docs/screenshots/10-dup-failed.png
 AC-3 | 查重失败提示 | 可继续保存 | 查重未完成 查重服务暂无响应，可继续保存；线索会标记「未完成查重」，稍后可在详情页补查。 | docs/screenshots/10-dup-failed.png
 AC-3 | 查重失败时保存按钮可用 | true | true | docs/screenshots/10-dup-failed.png
@@ -31,7 +32,7 @@ AC-4 | 面积非法时红框输入框数 | 2 | 2 | docs/screenshots/16-validatio
 AC-4 | 面积非正整数错误文案 | 意向面积须为正整数（单位 ㎡） | 意向面积须为正整数（单位 ㎡） | docs/screenshots/16-validation-area.png
 AC-4 | 上限小于下限错误文案 | 区间上限不能小于下限 | 区间上限不能小于下限 | docs/screenshots/17-validation-area-range.png
 交付物 | 查重通过后详情页标记 | 查重通过 | 查重通过 | docs/screenshots/14-save-success.png
-交付物 | 保存成功线索编号 | ^LEAD-2026-\d{4}$ | LEAD-2026-2992 | docs/screenshots/14-save-success.png
+交付物 | 保存成功线索编号 | ^LEAD-2026-\d{4}$ | LEAD-2026-8256 | docs/screenshots/14-save-success.png
 交付物 | 详情页字段行数（来源=官网申请，无转介绍人） | 12 | 12 | docs/screenshots/14-save-success.png
 交付物 | 保存报错文案 | 保存失败 | 保存失败 保存失败：线索服务返回 500（mock），本次填写内容已保留，可重试 重试保存 | docs/screenshots/15-save-error.png
 交付物 | 保存报错后可重试 | true | true | docs/screenshots/15-save-error.png

@@ -168,6 +168,20 @@ test.describe.serial("SL-LEAD-NEW 可点击原型", () => {
     record("AC-2", "会员 360 跳转提示", "已转到会员 360（原型以弹窗代替页面跳转）", toast, "docs/screenshots/09-member-modal.png");
   });
 
+test("AC2 命中后修改字段清除旧提示", async ({ page }) => {
+    await page.goto("/");
+    await checkPhone(page, "13900000001");
+    const card = page.getByTestId("dup-card");
+    await expect(card).toHaveAttribute("data-location", "public");
+    const before = await card.count();
+    await page.fill("[data-testid=input-phone]", "13900000002");
+    await expect(card).toHaveCount(0);
+    const summary = await page.getByTestId("dup-status").innerText();
+    record("AC-2", "修改已命中字段后旧提示清除", "卡片=0 摘要=未查重", `卡片=${await card.count()} 摘要=${summary}`, "docs/screenshots/18-dup-cleared.png");
+    expect(before, "触发前应有疑似重复卡片").toBe(1);
+    await shot(page, "18-dup-cleared.png");
+  });
+
   test("AC3 查重失败仍可保存并标记未完成查重", async ({ page }) => {
     await page.goto("/");
     await checkPhone(page, "13900000009");

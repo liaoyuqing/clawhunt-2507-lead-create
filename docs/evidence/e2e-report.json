@@ -140,12 +140,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4688,
+                      "duration": 4604,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T06:36:42.086Z",
+                      "startTime": "2026-12-11T07:00:44.020Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -192,12 +192,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2951,
+                      "duration": 3411,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T06:36:47.254Z",
+                      "startTime": "2026-12-11T07:00:49.095Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -244,12 +244,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2833,
+                      "duration": 2955,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T06:36:50.225Z",
+                      "startTime": "2026-12-11T07:00:52.526Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -296,12 +296,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2798,
+                      "duration": 2853,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T06:36:53.072Z",
+                      "startTime": "2026-12-11T07:00:55.502Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -322,6 +322,58 @@
               "file": "prototype.spec.ts",
               "line": 153,
               "column": 3
+            },
+            {
+              "title": "AC2 命中后修改字段清除旧提示",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": ".",
+                        "line": 74,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2434,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T07:00:58.373Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": ".",
+                            "line": 74,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "19b1a4b9c75f61794625-1cc229f863e1a15f5033",
+              "file": "prototype.spec.ts",
+              "line": 171,
+              "column": 1
             },
             {
               "title": "AC3 查重失败仍可保存并标记未完成查重",
@@ -348,12 +400,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6394,
+                      "duration": 6666,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T06:36:55.885Z",
+                      "startTime": "2026-12-11T07:01:00.823Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -372,7 +424,7 @@
               ],
               "id": "19b1a4b9c75f61794625-70252299410167d5617d",
               "file": "prototype.spec.ts",
-              "line": 171,
+              "line": 185,
               "column": 3
             },
             {
@@ -400,12 +452,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7357,
+                      "duration": 7302,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T06:37:02.293Z",
+                      "startTime": "2026-12-11T07:01:07.505Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -424,7 +476,7 @@
               ],
               "id": "19b1a4b9c75f61794625-5be2fdf78352c0ff8eff",
               "file": "prototype.spec.ts",
-              "line": 194,
+              "line": 208,
               "column": 3
             },
             {
@@ -452,12 +504,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7357,
+                      "duration": 7403,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T06:37:09.671Z",
+                      "startTime": "2026-12-11T07:01:14.827Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -476,7 +528,7 @@
               ],
               "id": "19b1a4b9c75f61794625-c2fa6efa27c955e7ff52",
               "file": "prototype.spec.ts",
-              "line": 223,
+              "line": 237,
               "column": 1
             },
             {
@@ -504,12 +556,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6741,
+                      "duration": 6826,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T06:37:17.051Z",
+                      "startTime": "2026-12-11T07:01:22.248Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -528,7 +580,7 @@
               ],
               "id": "19b1a4b9c75f61794625-2b5d2ac59ac2fb92247d",
               "file": "prototype.spec.ts",
-              "line": 254,
+              "line": 268,
               "column": 3
             },
             {
@@ -556,12 +608,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 9208,
+                      "duration": 9284,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T06:37:23.807Z",
+                      "startTime": "2026-12-11T07:01:29.092Z",
                       "annotations": [
                         {
                           "type": "serial",
@@ -580,7 +632,7 @@
               ],
               "id": "19b1a4b9c75f61794625-b5805ae7dc1805cd0e1d",
               "file": "prototype.spec.ts",
-              "line": 274,
+              "line": 288,
               "column": 3
             }
           ]
@@ -590,9 +642,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T06:36:33.531Z",
-    "duration": 62211.020000000004,
-    "expected": 9,
+    "startTime": "2026-12-11T07:00:36.274Z",
+    "duration": 64875.348000000005,
+    "expected": 10,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
