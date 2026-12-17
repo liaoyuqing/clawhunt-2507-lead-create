@@ -10,6 +10,7 @@
 
 打开 `prototype/sl-lead-new.html`（单文件，CSS/JS 已内联，约 191 KB）。
 推荐窗口宽度 ≥ 1280px。右侧「原型调试」面板可强制切换查重结果与保存结果，便于逐一复现验收画面。
+AC-1 附录屏见 `docs/recordings/lead-referral-toggle.mp4`（同一表单内来源渠道切到「转介绍」→ 选一家在驻会员企业 → 切回别的渠道，转介绍人字段出现又消失；说明见第 8 节「录屏」）。
 
 ## 2. 本地开发与验证
 
@@ -59,9 +60,11 @@ E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium
 ├─ scripts/inline-html.mjs      把构建产物内联为单文件 HTML
 ├─ scripts/offline-evidence.mjs 断网驱动单文件原型，产出 offline.log
 ├─ scripts/offline-deps.mjs      统计单文件外部引用并在断网下渲染，产出 offline-deps.log
+├─ scripts/record-referral-toggle.mjs  Playwright 真机操作录屏（转介绍人字段联动），产出 webm
 ├─ tests/unit/                  vitest 单元测试（校验规则、查重与保存）
 ├─ tests/e2e/prototype.spec.ts  playwright 用例：逐条 AC + 截图 + ac-states.log
-└─ docs/                        截图（18 张）、证据日志（build/unit-test/e2e/offline/offline-deps/ac-states）、交互说明
+├─ docs/recordings/             录屏成品：lead-referral-toggle.mp4（H.264）与同名 .webm（原始录制）
+└─ docs/                        截图（18 张）、证据日志（build/unit-test/e2e/offline/offline-deps/ac-states/recording）、交互说明
 ```
 
 ## 4. 表单字段（13 项）
@@ -111,7 +114,7 @@ E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium
 
 | AC | 入口 | 操作 | 预期 | 证据 |
 | --- | --- | --- | --- | --- |
-| AC-1 13 字段齐全、转介绍人条件出现 | 新建线索表单 | 载入样例；把来源切到「转介绍」并选择转介绍人 | 默认可见 12 项、切转介绍后 13 项；转介绍人只能选自 6 家在驻会员企业 | `01-form-default.png`、`02-form-referral.png`，`ac-states.log` AC-1 行 |
+| AC-1 13 字段齐全、转介绍人条件出现 | 新建线索表单 | 载入样例；把来源切到「转介绍」并选择转介绍人；或在同一表单切换来源渠道（见录屏） | 默认可见 12 项、切转介绍后 13 项；转介绍人只能选自 6 家在驻会员企业；切回其他渠道后该字段消失 | `01-form-default.png`、`02-form-referral.png`，`ac-states.log` AC-1 行；**录屏 `docs/recordings/lead-referral-toggle.mp4`**（附录屏） |
 | AC-2 公海命中 | 企业名称/手机号输入框 | 输入 `13900000001` 后失焦 | 出现「疑似重复 · 公海」卡片（泊岸文创，负责人未分配），提供「直接领取」，点击后按钮变「已领取」 | `03-dup-checking.png`、`04-dup-public.png`、`05-dup-claimed.png` |
 | AC-2 他人私海命中 | 同上 | 输入 `13900000002` 后失焦 | 卡片显示「他人私海」、负责人周野，提示可申请协同，弹窗提交后按钮变「协同申请已提交」 | `06-dup-private.png`、`07-dup-collab.png` |
 | AC-2 已是会员 | 同上 | 输入 `13900000003` 后失焦 | 卡片显示「已签约会员」，提供「转到会员 360」并弹窗说明跳转 | `08-dup-member.png`、`09-member-modal.png` |
@@ -145,6 +148,43 @@ E2E 需要本机已安装 Playwright Chromium（`npx playwright install chromium
 | 18-dup-cleared.png | 命中公海后改手机号（未失焦），旧卡片消失、顶栏回到「未查重」 |
 
 截图由 `npm run e2e` 真机渲染截取（Chromium，1440×1400 视口，deviceScaleFactor 1.5），未做任何后期修饰。
+
+### 录屏（AC-1 附录屏）：`docs/recordings/lead-referral-toggle.mp4`
+
+**同一张「新建线索」表单**内的真实操作录屏，直接回答 AC-1「13 个字段齐全，转介绍人字段仅在来源为转介绍时出现（附录屏）」：
+
+| 项 | 实测值 |
+| --- | --- |
+| 主文件 | `docs/recordings/lead-referral-toggle.mp4` — H.264 High，`yuv420p`，1440×900，25 fps，738 帧，无音轨（步骤字幕在画面内），`faststart`，**29.52 秒**，**558605 字节** |
+| 原始录制 | `docs/recordings/lead-referral-toggle.webm` — Playwright `context.recordVideo` 直接落盘（VP9，1440×900，25 fps，29.52 秒，3809442 字节） |
+| 驱动方式 | `scripts/record-referral-toggle.mjs`：Playwright Chromium 以 `file://` 打开本仓库 `prototype/sl-lead-new.html`（未改动原型），用真实鼠标移动/点击与键盘事件操作页面 |
+| 断言记录 | `docs/evidence/recording/recording-run.log`（每步带时间戳与实测值，24 条断言全部 PASS）；转码命令、探针与哈希见 `docs/evidence/recording/ffmpeg-transcode.log` |
+
+视频内按时间顺序（时间点取自 `recording-run.log`）：
+
+1. **0–2.5 秒 默认态**：来源渠道未选（非转介绍），表单没有「转介绍人」字段，顶部徽标「可见 12 / 规格 13」，页面字段数 12。字幕「① 默认态」。
+2. **约 2.5–7.4 秒 先选普通渠道**：真实点开来源渠道下拉，键盘选「官网申请」；仍没有「转介绍人」字段，可见 12 / 规格 13。字幕「② 非转介绍渠道」。（`check-select-open.png` 是此时下拉展开的真实截帧。）
+3. **约 7.4–12.1 秒 切为「转介绍」**：再次点开来源渠道下拉，键盘选「转介绍」；**同一表单出现第 13 个字段「转介绍人」**，带必填星号与标签「来源为转介绍时出现」，可见 13 / 规格 13（实测字段数 13、转介绍人字段 1）。字幕「③ 来源切为「转介绍」」。
+4. **约 12.1–20.1 秒 选择在驻会员企业**：点击「转介绍人」输入框，弹出在驻会员企业候选 6 家（云栖文创、青梧科技、恒石建工、澄海数据、南屿设计、拾光教育，均标「虚构」与楼座）；点击选中「云栖文创（虚构）」后候选收起，输入框值为「云栖文创（虚构）」。字幕「④ 选择转介绍人」→「④ 已选转介绍人」。
+5. **约 20.1–25.0 秒 切回别的渠道**：再次点开来源渠道下拉，键盘选「电话进线」；**「转介绍人」字段随之消失**（字段数 12、转介绍人字段 0），顶部回到可见 12 / 规格 13。字幕「⑤ 切回其他渠道」。
+6. **约 25.0–29.5 秒 收尾**：画面停在「电话进线」且无转介绍人字段的最终状态。
+
+**关于录屏标注（如实说明）**：步骤字幕条、鼠标指针高亮与点击涟漪是录屏脚本在录制会话中注入的 DOM 标注层（`pointer-events:none`），只用于让步骤清晰可辨；它们不写入任何业务状态，不在原型源码与交付 HTML 中，也不属于交付原型界面。画面里所有字段、计数徽标、候选项、选中值与字段消失均由原型自身 React 状态机真实渲染：脚本在每一步读取页面 DOM 实测并写断言，未用脚本改写表单状态。录制视口向下滚动 250px 使「来源渠道 / 转介绍人」位于画面中部，避免字幕条遮挡字段。
+
+**查看方式**：任意支持 H.264 的播放器（浏览器、VLC、PotPlayer 等）直接打开 `docs/recordings/lead-referral-toggle.mp4`；若环境不支持 H.264，可打开同名 `lead-referral-toggle.webm`。两者是同一段录制（webm 为原始落盘，mp4 仅转码封装，未剪辑画面）。
+
+**重录与转码**（需本机已安装 Playwright Chromium）：
+
+```bash
+npm ci && npx playwright install chromium
+node scripts/record-referral-toggle.mjs   # 重新录制 docs/recordings/lead-referral-toggle.webm 与证据日志
+ffmpeg -y -i docs/recordings/lead-referral-toggle.webm -an \
+  -vf "fps=25,scale=1440:900:flags=lanczos" -c:v libx264 -preset slow -crf 22 \
+  -profile:v high -pix_fmt yuv420p -movflags +faststart \
+  -metadata title="SL-LEAD-NEW referral field toggle" docs/recordings/lead-referral-toggle.mp4
+```
+
+录屏基于 2026-12-17 的提交短 sha `c2c7754` 的 `prototype/sl-lead-new.html`（196139 字节）；重录脚本只依赖原型 DOM，不修改原型与业务代码。
 
 ## 9. 与真实接口的对接点
 

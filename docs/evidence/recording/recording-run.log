@@ -1,0 +1,41 @@
+[t=000.0s] # 真实操作录屏：来源渠道 官网申请 -> 转介绍（选在驻会员企业）-> 电话进线
+[t=000.0s] # 录制方式: Playwright Chromium context.recordVideo；输入为真实鼠标移动/点击与键盘事件
+[t=000.0s] # 原型: prototype/sl-lead-new.html（file://，单文件离线原型）
+[t=000.0s] # 浏览器: 159.0.8154.6；viewport 1440x900；deviceScaleFactor 1；locale zh-CN
+[t=000.0s] # 录屏标注: 仅注入字幕条、指针高亮与点击涟漪（pointer-events:none），不写入业务状态、不修改原型文件
+[t=000.0s] # started_at: 2026-12-17T10:50:16.127Z
+[t=000.7s] VIEW scrollY=250（页面滚动，使条件字段位于画面中部，字幕条不遮挡字段）
+[t=000.7s] CAPTION 实机录屏 新建线索表单 · 来源渠道 → 转介绍人字段的出现与消失（Playwright Chromium 真实操作）
+[t=002.5s] CAPTION ① 默认态 来源未选（非转介绍）：没有「转介绍人」字段，可见 12 / 规格 13
+[t=004.9s] ASSERT default.channelValue expected="" actual="" PASS
+[t=004.9s] ASSERT default.referralFieldCount expected=0 actual=0 PASS
+[t=004.9s] ASSERT default.fieldCount expected=12 actual=12 PASS
+[t=004.9s] ASSERT default.badge expected="可见 12 / 规格 13" actual="可见 12 / 规格 13" PASS
+[t=007.3s] ASSERT afterPick.website.channelValue expected="website" actual="website" PASS
+[t=007.3s] ASSERT afterPick.website.channelText expected="官网申请" actual="官网申请" PASS
+[t=007.3s] ASSERT afterPick.website.referralFieldCount expected=0 actual=0 PASS
+[t=007.3s] ASSERT afterPick.website.fieldCount expected=12 actual=12 PASS
+[t=007.3s] ASSERT afterPick.website.badge expected="可见 12 / 规格 13" actual="可见 12 / 规格 13" PASS
+[t=007.3s] CAPTION ② 非转介绍渠道 来源选「官网申请」：仍没有「转介绍人」字段，可见 12 / 规格 13
+[t=012.0s] ASSERT afterSwitch.referral.channelValue expected="referral" actual="referral" PASS
+[t=012.0s] ASSERT afterSwitch.referral.channelText expected="转介绍" actual="转介绍" PASS
+[t=012.0s] ASSERT afterSwitch.referral.referralFieldCount expected=1 actual=1 PASS
+[t=012.0s] ASSERT afterSwitch.referral.fieldCount expected=13 actual=13 PASS
+[t=012.0s] ASSERT afterSwitch.referral.badge expected="可见 13 / 规格 13" actual="可见 13 / 规格 13" PASS
+[t=012.0s] ASSERT afterSwitch.referral.tag expected="来源为转介绍时出现" actual="来源为转介绍时出现" PASS
+[t=012.0s] ASSERT afterSwitch.referral.requiredMark expected=1 actual=1 PASS
+[t=012.0s] CAPTION ③ 来源切为「转介绍」 「转介绍人」字段出现（必填）：可见 13 / 规格 13
+[t=016.3s] ASSERT referrer.options expected=["云栖文创（虚构） A 座 8F","青梧科技（虚构） A 座 11F","恒石建工（虚构） B 座 3F","澄海数据（虚构） B 座 9F","南屿设计（虚构） C 座 2F","拾光教育（虚构） C 座 6F"] actual=["云栖文创（虚构） A 座 8F","青梧科技（虚构） A 座 11F","恒石建工（虚构） B 座 3F","澄海数据（虚构） B 座 9F","南屿设计（虚构） C 座 2F","拾光教育（虚构） C 座 6F"] PASS
+[t=016.3s] CAPTION ④ 选择转介绍人 点击「转介绍人」：弹出在驻会员企业候选 6 家
+[t=020.1s] ASSERT afterPick.referrerValue expected="云栖文创（虚构）" actual="云栖文创（虚构）" PASS
+[t=020.1s] ASSERT afterPick.listClosed expected=0 actual=0 PASS
+[t=020.1s] CAPTION ④ 已选转介绍人 已选「云栖文创（虚构）」：来自在驻会员企业候选，必填项已填
+[t=025.0s] ASSERT afterSwitchBack.call.channelValue expected="call" actual="call" PASS
+[t=025.0s] ASSERT afterSwitchBack.call.channelText expected="电话进线" actual="电话进线" PASS
+[t=025.0s] ASSERT afterSwitchBack.call.referralFieldCount expected=0 actual=0 PASS
+[t=025.0s] ASSERT afterSwitchBack.call.fieldCount expected=12 actual=12 PASS
+[t=025.0s] ASSERT afterSwitchBack.call.badge expected="可见 12 / 规格 13" actual="可见 12 / 规格 13" PASS
+[t=025.0s] CAPTION ⑤ 切回其他渠道 来源改回「电话进线」：「转介绍人」字段消失，可见 12 / 规格 13
+[t=030.2s] SAVED docs/recordings/lead-referral-toggle.webm (Playwright 原始录制 VP9) bytes=3809442
+[t=031.2s] finished_at: 2026-12-17T10:50:51.796Z
+[t=031.2s] RESULT EXIT=0

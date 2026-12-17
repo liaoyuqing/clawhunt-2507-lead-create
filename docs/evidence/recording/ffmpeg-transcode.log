@@ -1,0 +1,41 @@
+# 录屏转码与校验记录（真实执行，2026-12-17 UTC）
+# 原始录制：Playwright Chromium context.recordVideo -> docs/recordings/lead-referral-toggle.webm
+# 转码：ffmpeg libx264（High profile）+ yuv420p + faststart，去音轨（演示无旁白，步骤字幕已叠加在画面内）
+
+## 0. 原始 webm（Playwright 1.65.2 自带 recordVideo，Chromium 159 headless）
+codec=vp9 width=1440 height=900 pix_fmt=yuv420p fps=25 duration=29.520s size=3809442 bytes
+sha256=3617C9FAA4BFDF204B136B72EFFF1D44221BA1ABC322AF3400996E63F4EF4D70
+
+## 1. 转码命令（在工作目录=仓库根执行；ffmpeg 为 N-126574-g912208af28，内置 libx264）
+ffmpeg -hide_banner -y -i docs/recordings/lead-referral-toggle.webm -an \
+  -vf "fps=25,scale=1440:900:flags=lanczos" -c:v libx264 -preset slow -crf 22 \
+  -profile:v high -pix_fmt yuv420p -movflags +faststart \
+  -metadata title="SL-LEAD-NEW referral field toggle" \
+  docs/recordings/lead-referral-toggle.mp4
+
+## 2. 转码退出码
+TRANSCODE_EXIT=0
+
+## 3. 成品 mp4 探测（ffprobe）
+codec_name=h264
+profile=High
+width=1440
+height=900
+pix_fmt=yuv420p
+r_frame_rate=25/1
+avg_frame_rate=25/1
+nb_frames=738
+duration=29.520000
+size=558605
+bit_rate=151383
+format_name=mov,mp4,m4a,3gp,3g2,mj2
+sha256=5FEB14F7BE6AEB2279C579A6B3A2C8B046DE73B88323B5969B3B6FEE8C19BCB2
+# faststart 检查：mp4 头部 moov 位于偏移 36，先于 mdat（可边下边播）
+
+## 4. 步骤断言（与视频同步的真实操作记录）
+# 完整记录见 docs/evidence/recording/recording-run.log（含每步时间戳、实测值与 PASS/FAIL）
+# 断言覆盖：默认 12 字段/无转介绍人 -> 官网申请 12 -> 转介绍 13/转介绍人出现且必填 -> 候选项 6 家 -> 选云栖文创 -> 电话进线 12/转介绍人消失
+
+## 5. 辅助文件
+docs/evidence/recording/recording-run.log  4338 bytes  sha256=A59D5963…（见正文核验表）
+docs/evidence/recording/check-select-open.png  104180 bytes  来源渠道原生下拉展开的真实截帧（第②步所选瞬间）
